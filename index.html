@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Kỷ Yếu — Lớp 12A4</title>
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --surface: #fffdf9;
+      --card: #f5ede0;
+      --text: #241b16;
+      --muted: #6b5d52;
+      --gold: #dfa238;
+      --gold-dark: #b97812;
+      --border: rgba(185, 120, 18, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fff1d6 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #fff3dc, #f6efe2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+    }
+
+    .intro-curtain.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro-title {
+      font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--gold-dark);
+      margin-bottom: 0.5rem;
+      animation: fadeUpIntro 0.7s ease both;
+    }
+
+    .intro-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+      animation: fadeUpIntro 0.9s ease both;
+    }
+
+    @keyframes fadeUpIntro {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(185, 120, 18, 0.14);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f2be5c, var(--gold-dark));
+      color: #fffdf9;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.05);
+    }
+
+    .invitation {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 1.75rem;
+      box-shadow: 0 20px 50px rgba(120, 86, 36, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invitation::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(185, 120, 18, 0.32);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .invitation::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 45%;
+      height: 220%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: rotate(22deg);
+      animation: sheenSweep 6.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes sheenSweep {
+      0% { left: -65%; }
+      55% { left: 125%; }
+      100% { left: 125%; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(223, 162, 56, 0.16);
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: gentleFloat 3.2s infinite ease-in-out;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .school-name {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .class-name {
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 800;
+      color: var(--gold-dark);
+      margin: 0.25rem 0 0.35rem;
+      line-height: 1.15;
+      text-shadow: 0 2px 14px rgba(223, 162, 56, 0.18);
+    }
+
+    .inviter-name {
+      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+
+    .inviter-name span {
+      color: var(--gold-dark);
+    }
+
+    .subtitle {
+      max-width: 560px;
+      margin: 0 auto 1.65rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .countdown-box {
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1rem;
+    }
+
+    .countdown-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    .cd-item {
+      background: var(--surface);
+      border: 1px solid rgba(185, 120, 18, 0.16);
+      border-radius: 12px;
+      padding: 0.65rem 0.35rem;
+      transition: transform 0.2s ease;
+    }
+
+    .cd-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .cd-num {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--gold-dark);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.25rem;
+    }
+
+    .countdown-note {
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+      text-align: left;
+    }
+
+    @media (max-width: 560px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        gap: 0.45rem;
+      }
+    }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid rgba(185, 120, 18, 0.16);
+      border-radius: 16px;
+      padding: 1.05rem 1.2rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--border);
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Khu vực 4 khung ảnh chỉ xem: 2 khung vòm (1A, 1B) + 2 khung bo góc (2A, 2B) */
+    .photo-section {
+      margin-top: 1rem;
+      text-align: center;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .photo-header {
+      margin-bottom: 1.15rem;
+    }
+
+    .photo-header h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .photo-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 560px) {
+      .photo-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-slot {
+      background: #fffaf0;
+      border: 2px solid rgba(223, 162, 56, 0.45);
+      border-radius: 22px;
+      padding: 0.6rem;
+      box-shadow: 0 12px 26px rgba(120, 86, 36, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .photo-slot:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-dark);
+    }
+
+    .slot-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f2e8d8;
+    }
+
+    .style-arch .slot-preview {
+      border-radius: 150px 150px 14px 14px;
+    }
+
+    .style-rounded .slot-preview {
+      border-radius: 16px;
+    }
+
+    .slot-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .editor-panel {
+      display: none;
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .editor-panel.active {
+      display: block;
+    }
+
+    .editor-panel h3 {
+      margin-bottom: 1rem;
+      color: var(--gold-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(185, 120, 18, 0.25);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      margin-bottom: 1rem;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding: 0;
+      }
+      .toolbar,
+      .editor-panel,
+      .intro-curtain {
+        display: none !important;
+      }
+      .invitation::after {
+        display: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .invitation {
+        box-shadow: none;
+        background: #fff;
+        color: #111;
+        border: 1px solid #ddd;
+      }
+      .info-box,
+      .photo-slot,
+      .countdown-box,
+      .cd-item {
+        background: #f8f8f8;
+        color: #111;
+      }
+      .info-value,
+      .inviter-name {
+        color: #111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Màn chào mở thiệp -->
+  <div class="intro-curtain" id="intro-curtain">
+    <div class="badge">Kỷ Yếu • Lớp 12A4</div>
+    <div class="intro-title">Nguyễn Đức Mạnh Trân Trọng Kính Mời</div>
+    <p class="intro-sub">Trường THPT Yên Lãng • 10:30 sáng ngày 27-12-2026</p>
+    <button type="button" class="btn btn-gold" id="open-invite-btn">✨ Mở thiệp mời</button>
+  </div>
+
+  <div class="container">
+    <div class="toolbar">
+      <button type="button" class="btn" id="toggle-editor">✏️ Chỉnh sửa thông tin</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </div>
+
+    <article class="invitation">
+      <div class="reveal">
+        <div class="badge">Trân Trọng Kính Mời</div>
+        <div class="school-name" id="view-school">Trường THPT Yên Lãng</div>
+        <h1 class="class-name" id="view-class">Lớp 12A4 — Kỷ Yếu</h1>
+        <div class="inviter-name">Người mời: <span id="view-inviter">Nguyễn Đức Mạnh</span></div>
+        <p class="subtitle" id="view-message">
+          Thanh xuân rực rỡ nhất là khi có nhau. Chúng mình trân trọng kính mời thầy cô, bạn bè và người thân tới chung vui, lưu giữ những bức ảnh đẹp nhất trước thềm chia tay.
+        </p>
+      </div>
+
+      <div class="countdown-box reveal">
+        <div class="countdown-title">Đếm ngược tới buổi chụp kỷ yếu (27-12-2026 • 10:30 sáng)</div>
+        <div class="countdown-grid">
+          <div class="cd-item">
+            <div class="cd-num" id="cd-days">11</div>
+            <div class="cd-label">Ngày</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="cd-hours">01</div>
+            <div class="cd-label">Giờ</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="cd-minutes">30</div>
+            <div class="cd-label">Phút</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="cd-seconds">00</div>
+            <div class="cd-label">Giây</div>
+          </div>
+        </div>
+        <div class="countdown-note" id="countdown-status">
+          Mốc tính: 09:00 sáng ngày 16-12-2026 → 10:30 sáng ngày 27-12-2026
+        </div>
+      </div>
+
+      <div class="info-grid reveal">
+        <div class="info-box">
+          <div class="info-label">Thời gian</div>
+          <div class="info-value" id="view-time">10:30 sáng — Chủ Nhật, 27-12-2026</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Địa điểm</div>
+          <div class="info-value" id="view-location">Trường THPT Yên Lãng (Bồng Mạc, Yên Lãng, Hà Nội)</div>
+        </div>
+      </div>
+
+      <section class="photo-section reveal">
+        <div class="photo-header">
+          <h2>Album 4 Ảnh Của Nguyễn Đức Mạnh</h2>
+        </div>
+
+        <div class="photo-groups">
+          <!-- Hàng 1: 2 khung kiểu Ảnh 1 (bo vòm) -->
+          <div class="photo-row">
+            <div class="photo-slot style-arch">
+              <div class="slot-preview">
+                <img src="anh1.jpg" alt="Ảnh 1A" />
+              </div>
+            </div>
+
+            <div class="photo-slot style-arch">
+              <div class="slot-preview">
+                <img src="anh2.jpg" alt="Ảnh 1B" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Hàng 2: 2 khung kiểu Ảnh 2 (bo góc) -->
+          <div class="photo-row">
+            <div class="photo-slot style-rounded">
+              <div class="slot-preview">
+                <img src="anh3.webp" alt="Ảnh 2A" />
+              </div>
+            </div>
+
+            <div class="photo-slot style-rounded">
+              <div class="slot-preview">
+                <img src="anh4.webp" alt="Ảnh 2B" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="editor-panel" id="editor-panel">
+      <h3>Tùy chỉnh nội dung thiệp mời</h3>
+      <form id="editor-form">
+        <div class="form-grid">
+          <div>
+            <label for="input-school">Tên trường</label>
+            <input type="text" id="input-school" required />
+          </div>
+          <div>
+            <label for="input-class">Tên lớp</label>
+            <input type="text" id="input-class" required />
+          </div>
+          <div>
+            <label for="input-inviter">Tên người mời</label>
+            <input type="text" id="input-inviter" required />
+          </div>
+          <div>
+            <label for="input-time">Thời gian</label>
+            <input type="text" id="input-time" required />
+          </div>
+          <div>
+            <label for="input-location">Địa điểm</label>
+            <input type="text" id="input-location" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-message">Lời mời</label>
+          <textarea id="input-message"></textarea>
+        </div>
+
+        <div class="editor-actions">
+          <button type="submit" class="btn btn-gold">Lưu thay đổi</button>
+          <button type="button" class="btn" id="reset-default">Khôi phục mặc định</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // Màn chào mở thiệp
+    const curtain = document.getElementById("intro-curtain");
+    const openBtn = document.getElementById("open-invite-btn");
+    openBtn.addEventListener("click", () => {
+      curtain.classList.add("hide");
+    });
+    setTimeout(() => {
+      curtain.classList.add("hide");
+    }, 1800);
+
+    // Hiệu ứng trượt xuất hiện khi cuộn lên/xuống 1 trang
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Đồng hồ đếm ngược từ 09:00 16-12-2026 tới 10:30 27-12-2026 (+07)
+    const START_MS = new Date("2026-12-16T09:00:00+07:00").getTime();
+    const TARGET_MS = new Date("2026-12-27T10:30:00+07:00").getTime();
+
+    const cdDays = document.getElementById("cd-days");
+    const cdHours = document.getElementById("cd-hours");
+    const cdMinutes = document.getElementById("cd-minutes");
+    const cdSeconds = document.getElementById("cd-seconds");
+    const cdStatus = document.getElementById("countdown-status");
+
+    function pad2(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const referenceNow = now < START_MS ? START_MS : now;
+      const diff = TARGET_MS - referenceNow;
+
+      if (diff <= 0) {
+        cdDays.textContent = "00";
+        cdHours.textContent = "00";
+        cdMinutes.textContent = "00";
+        cdSeconds.textContent = "00";
+        cdStatus.textContent = "Đã tới giờ chụp kỷ yếu (10:30 sáng ngày 27-12-2026)!";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      cdDays.textContent = pad2(Math.floor(totalSeconds / 86400));
+      cdHours.textContent = pad2(Math.floor((totalSeconds % 86400) / 3600));
+      cdMinutes.textContent = pad2(Math.floor((totalSeconds % 3600) / 60));
+      cdSeconds.textContent = pad2(totalSeconds % 60);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Quản lý thông tin thiệp (chế độ ảnh cố định chỉ xem)
+    const INFO_KEY = "ky_yeu_info_v9";
+
+    const defaultInfo = {
+      school: "Trường THPT Yên Lãng",
+      className: "Lớp 12A4 — Kỷ Yếu",
+      inviter: "Nguyễn Đức Mạnh",
+      time: "10:30 sáng — Chủ Nhật, 27-12-2026",
+      location: "Trường THPT Yên Lãng (Bồng Mạc, Yên Lãng, Hà Nội)",
+      message:
+        "Thanh xuân rực rỡ nhất là khi có nhau. Chúng mình trân trọng kính mời thầy cô, bạn bè và người thân tới chung vui, lưu giữ những bức ảnh đẹp nhất trước thềm chia tay."
+    };
+
+    const viewSchool = document.getElementById("view-school");
+    const viewClass = document.getElementById("view-class");
+    const viewInviter = document.getElementById("view-inviter");
+    const viewTime = document.getElementById("view-time");
+    const viewLocation = document.getElementById("view-location");
+    const viewMessage = document.getElementById("view-message");
+
+    const inputSchool = document.getElementById("input-school");
+    const inputClass = document.getElementById("input-class");
+    const inputInviter = document.getElementById("input-inviter");
+    const inputTime = document.getElementById("input-time");
+    const inputLocation = document.getElementById("input-location");
+    const inputMessage = document.getElementById("input-message");
+
+    const toggleEditorBtn = document.getElementById("toggle-editor");
+    const editorPanel = document.getElementById("editor-panel");
+    const editorForm = document.getElementById("editor-form");
+    const resetDefaultBtn = document.getElementById("reset-default");
+
+    function loadInfo() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(INFO_KEY));
+        return { ...defaultInfo, ...(saved || {}) };
+      } catch {
+        return { ...defaultInfo };
+      }
+    }
+
+    function renderInfo(info) {
+      viewSchool.textContent = info.school;
+      viewClass.textContent = info.className;
+      viewInviter.textContent = info.inviter;
+      viewTime.textContent = info.time;
+      viewLocation.textContent = info.location;
+      viewMessage.textContent = info.message;
+      document.title = `Thiệp Mời Kỷ Yếu — ${info.className} (${info.inviter})`;
+
+      inputSchool.value = info.school;
+      inputClass.value = info.className;
+      inputInviter.value = info.inviter;
+      inputTime.value = info.time;
+      inputLocation.value = info.location;
+      inputMessage.value = info.message;
+    }
+
+    toggleEditorBtn.addEventListener("click", () => {
+      editorPanel.classList.toggle("active");
+    });
+
+    editorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updatedInfo = {
+        school: inputSchool.value.trim(),
+        className: inputClass.value.trim(),
+        inviter: inputInviter.value.trim(),
+        time: inputTime.value.trim(),
+        location: inputLocation.value.trim(),
+        message: inputMessage.value.trim()
+      };
+      localStorage.setItem(INFO_KEY, JSON.stringify(updatedInfo));
+      renderInfo(updatedInfo);
+      editorPanel.classList.remove("active");
+    });
+
+    resetDefaultBtn.addEventListener("click", () => {
+      localStorage.removeItem(INFO_KEY);
+      renderInfo(defaultInfo);
+    });
+
+    renderInfo(loadInfo());
+  </script>
+</body>
+</html>
