@@ -116,6 +116,11 @@
       box-shadow: 0 8px 20px rgba(185, 120, 18, 0.14);
     }
 
+    .btn-sm {
+      padding: 0.42rem 0.75rem;
+      font-size: 0.78rem;
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, #f2be5c, var(--gold-dark));
       color: #fffdf9;
@@ -340,7 +345,7 @@
       color: var(--text);
     }
 
-    /* Khu vực 4 khung ảnh chỉ xem: 2 khung vòm (1A, 1B) + 2 khung bo góc (2A, 2B) */
+    /* Khu vực 4 khung ảnh: 2 khung Ảnh 1 (bo vòm) + 2 khung Ảnh 2 (bo góc) */
     .photo-section {
       margin-top: 1rem;
       text-align: center;
@@ -381,6 +386,9 @@
       border: 2px solid rgba(223, 162, 56, 0.45);
       border-radius: 22px;
       padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
       box-shadow: 0 12px 26px rgba(120, 86, 36, 0.12);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
@@ -396,12 +404,21 @@
       aspect-ratio: 3 / 4;
       overflow: hidden;
       background: #f2e8d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0.65rem;
     }
 
+    /* Dáng khung Ảnh 1: bo vòm tròn phía trên */
     .style-arch .slot-preview {
       border-radius: 150px 150px 14px 14px;
     }
 
+    /* Dáng khung Ảnh 2: bo góc thanh lịch */
     .style-rounded .slot-preview {
       border-radius: 16px;
     }
@@ -412,8 +429,31 @@
       object-fit: cover;
       object-position: center 15%;
       display: block;
-      user-select: none;
-      -webkit-user-drag: none;
+    }
+
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.1rem 0.15rem;
+    }
+
+    .remove-btn {
+      padding: 0.38rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(190, 18, 60, 0.22);
+      background: #fff1f2;
+      color: #be123c;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #e11d48;
+      color: #fff;
+      border-color: transparent;
     }
 
     .editor-panel {
@@ -480,6 +520,8 @@
       }
       .toolbar,
       .editor-panel,
+      .remove-btn,
+      .slot-actions,
       .intro-curtain {
         display: none !important;
       }
@@ -581,14 +623,24 @@
           <!-- Hàng 1: 2 khung kiểu Ảnh 1 (bo vòm) -->
           <div class="photo-row">
             <div class="photo-slot style-arch">
-              <div class="slot-preview">
-                <img src="anh1.jpg" alt="Ảnh 1A" />
+              <div class="slot-preview" id="preview-0">
+                <span>Ảnh 1A — Chưa chọn ảnh</span>
+              </div>
+              <div class="slot-actions">
+                <label for="photo-input-0" class="btn btn-gold btn-sm">+ Chọn ảnh</label>
+                <input type="file" id="photo-input-0" accept="image/*" hidden />
+                <button type="button" class="remove-btn" id="remove-0">Xóa</button>
               </div>
             </div>
 
             <div class="photo-slot style-arch">
-              <div class="slot-preview">
-                <img src="anh2.jpg" alt="Ảnh 1B" />
+              <div class="slot-preview" id="preview-1">
+                <span>Ảnh 1B — Chưa chọn ảnh</span>
+              </div>
+              <div class="slot-actions">
+                <label for="photo-input-1" class="btn btn-gold btn-sm">+ Chọn ảnh</label>
+                <input type="file" id="photo-input-1" accept="image/*" hidden />
+                <button type="button" class="remove-btn" id="remove-1">Xóa</button>
               </div>
             </div>
           </div>
@@ -596,14 +648,24 @@
           <!-- Hàng 2: 2 khung kiểu Ảnh 2 (bo góc) -->
           <div class="photo-row">
             <div class="photo-slot style-rounded">
-              <div class="slot-preview">
-                <img src="anh3.webp" alt="Ảnh 2A" />
+              <div class="slot-preview" id="preview-2">
+                <span>Ảnh 2A — Chưa chọn ảnh</span>
+              </div>
+              <div class="slot-actions">
+                <label for="photo-input-2" class="btn btn-gold btn-sm">+ Chọn ảnh</label>
+                <input type="file" id="photo-input-2" accept="image/*" hidden />
+                <button type="button" class="remove-btn" id="remove-2">Xóa</button>
               </div>
             </div>
 
             <div class="photo-slot style-rounded">
-              <div class="slot-preview">
-                <img src="anh4.webp" alt="Ảnh 2B" />
+              <div class="slot-preview" id="preview-3">
+                <span>Ảnh 2B — Chưa chọn ảnh</span>
+              </div>
+              <div class="slot-actions">
+                <label for="photo-input-3" class="btn btn-gold btn-sm">+ Chọn ảnh</label>
+                <input type="file" id="photo-input-3" accept="image/*" hidden />
+                <button type="button" class="remove-btn" id="remove-3">Xóa</button>
               </div>
             </div>
           </div>
@@ -713,8 +775,12 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Quản lý thông tin thiệp (chế độ ảnh cố định chỉ xem)
+    // Quản lý thông tin thiệp & 4 khung ảnh (2 khung kiểu Ảnh 1 + 2 khung kiểu Ảnh 2)
     const INFO_KEY = "ky_yeu_info_v9";
+    const FOUR_PHOTOS_KEY = "ky_yeu_four_photos_v1";
+
+    const slotLabels = ["Ảnh 1A", "Ảnh 1B", "Ảnh 2A", "Ảnh 2B"];
+    const defaultFourPhotos = [null, null, null, null];
 
     const defaultInfo = {
       school: "Trường THPT Yên Lãng",
@@ -771,6 +837,71 @@
       inputMessage.value = info.message;
     }
 
+    function loadFourPhotos() {
+      try {
+        const raw = localStorage.getItem(FOUR_PHOTOS_KEY);
+        if (raw === null) {
+          return [...defaultFourPhotos];
+        }
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved)) {
+          return [0, 1, 2, 3].map((idx) =>
+            Object.prototype.hasOwnProperty.call(saved, idx) ? saved[idx] : defaultFourPhotos[idx]
+          );
+        }
+        return [...defaultFourPhotos];
+      } catch {
+        return [...defaultFourPhotos];
+      }
+    }
+
+    function saveFourPhotos(arr) {
+      const normalized = [0, 1, 2, 3].map((idx) => arr[idx] || null);
+      try {
+        localStorage.setItem(FOUR_PHOTOS_KEY, JSON.stringify(normalized));
+      } catch {
+        alert("Dung lượng ảnh vượt quá bộ nhớ trình duyệt. Ảnh vẫn hiển thị ở phiên hiện tại.");
+      }
+      renderFourPhotos(normalized);
+    }
+
+    function renderFourPhotos(photos) {
+      [0, 1, 2, 3].forEach((slotIdx) => {
+        const box = document.getElementById(`preview-${slotIdx}`);
+        const src = photos[slotIdx];
+        if (src) {
+          box.innerHTML = `<img src="${src}" alt="${slotLabels[slotIdx]}" />`;
+        } else {
+          box.innerHTML = `<span>${slotLabels[slotIdx]} — Chưa chọn ảnh</span>`;
+        }
+      });
+    }
+
+    [0, 1, 2, 3].forEach((slotIdx) => {
+      const fileInput = document.getElementById(`photo-input-${slotIdx}`);
+      const removeBtn = document.getElementById(`remove-${slotIdx}`);
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const current = loadFourPhotos();
+          current[slotIdx] = reader.result;
+          saveFourPhotos(current);
+          fileInput.value = "";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removeBtn.addEventListener("click", () => {
+        const current = loadFourPhotos();
+        current[slotIdx] = null;
+        saveFourPhotos(current);
+      });
+    });
+
     toggleEditorBtn.addEventListener("click", () => {
       editorPanel.classList.toggle("active");
     });
@@ -792,10 +923,13 @@
 
     resetDefaultBtn.addEventListener("click", () => {
       localStorage.removeItem(INFO_KEY);
+      localStorage.removeItem(FOUR_PHOTOS_KEY);
       renderInfo(defaultInfo);
+      renderFourPhotos([...defaultFourPhotos]);
     });
 
     renderInfo(loadInfo());
+    renderFourPhotos(loadFourPhotos());
   </script>
 </body>
 </html>
